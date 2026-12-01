@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omaima Touis — Cybersécurité, Cloud, Systèmes et Réseaux</title>
+<meta name="description" content="Portfolio d’Omaima Touis, étudiante en alternance à l’ÉSTIAM Lyon : cybersécurité, systèmes, réseaux et cloud.">
+<style>
+:root{color-scheme:dark;--bg:#030305;--panel:#0b0b12;--ink:#eef2ff;--mute:#9aa0c0;--blue:#00e5ff;--pink:#ff2bd6;--line:#1c1c2e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+.mono{font-family:"SFMono-Regular",Consolas,"Courier New",monospace}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px;transition:opacity .7s,visibility .7s}
+#intro.off{opacity:0;visibility:hidden}
+.box{width:min(560px,100%)}
+.box h2{margin:0 0 14px;font-size:15px;letter-spacing:.2em;color:var(--blue);font-weight:600}
+.feed{min-height:130px;color:var(--mute);font-size:14px;margin:0 0 16px;padding:0;list-style:none}
+.feed li{opacity:0;animation:fl .3s forwards}
+.feed li b{color:var(--pink)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));box-shadow:0 0 14px var(--pink)}
+.skip{margin-top:18px;background:none;border:1px solid var(--line);color:var(--mute);padding:8px 14px;border-radius:4px;cursor:pointer;font:inherit;font-size:14px}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(3,3,5,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:.04em}
+.logo b{color:var(--pink);text-shadow:0 0 12px var(--pink)}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--blue);text-shadow:0 0 10px var(--blue)}
+#mot{background:none;border:1px solid var(--line);color:var(--mute);padding:5px 10px;border-radius:4px;cursor:pointer;font:inherit;font-size:13px}
+/* hero */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0}
+.tag{color:var(--blue);font-size:14px;letter-spacing:.14em;margin:0 0 14px}
+h1{font-size:clamp(46px,11vw,120px);line-height:.95;margin:0 0 14px;font-weight:900;letter-spacing:-.03em;position:relative}
+h1 .g{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,43,214,.45))}
+.glitch{animation:gl 5s infinite}
+.type{font-size:clamp(18px,3vw,26px);min-height:1.6em;color:var(--ink);margin:0 0 18px}
+.type::after{content:"▌";color:var(--pink);animation:bl 1s steps(1) infinite}
+.lead{max-width:58ch;color:var(--mute);margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:700;border:2px solid var(--blue);color:var(--blue);transition:.25s}
+.btn:hover{background:var(--blue);color:#000;box-shadow:0 0 24px var(--blue)}
+.btn.p{border-color:var(--pink);color:var(--pink)}
+.btn.p:hover{background:var(--pink);color:#000;box-shadow:0 0 24px var(--pink)}
+/* terminal */
+.hero{position:relative}
+.term{margin-top:38px;max-width:620px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 0 30px rgba(0,229,255,.12);font-size:14px}
+.term .top{padding:8px 14px;border-bottom:1px solid var(--line);color:var(--mute);display:flex;gap:6px;align-items:center}
+.term .top i{width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.term .top i+i{background:var(--blue)}
+#out{padding:12px 14px;min-height:96px;max-height:210px;overflow:auto;white-space:pre-wrap;color:var(--mute)}
+#out b{color:var(--blue)}
+.term form{display:flex;gap:8px;padding:0 14px 12px;align-items:center}
+.term label{color:var(--pink)}
+.term input{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;padding:4px}
+.cmds{padding:0 14px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.cmds button{background:none;border:1px solid var(--line);color:var(--blue);border-radius:4px;padding:3px 10px;cursor:pointer;font:inherit}
+.cmds button:hover{border-color:var(--blue)}
+/* sections */
+section{padding:70px 0}
+h2.t{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em;margin:0 0 30px;line-height:1.1}
+h2.t em{font-style:normal;color:var(--pink);text-shadow:0 0 18px rgba(255,43,214,.6)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none;font-size:13px}
+.chips li{border:1px solid var(--blue);color:var(--blue);padding:4px 11px;border-radius:99px;transition:.2s}
+.chips li:hover{background:var(--blue);color:#000;box-shadow:0 0 14px var(--blue)}
+.chips.k li{border-color:var(--pink);color:var(--pink)}
+.chips.k li:hover{background:var(--pink);box-shadow:0 0 14px var(--pink)}
+h3{margin:0 0 6px;font-size:19px}
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid;border-image:linear-gradient(var(--blue),var(--pink)) 1}
+.tl li{position:relative;margin-bottom:28px}
+.tl li::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--pink);box-shadow:0 0 12px var(--pink)}
+.when{font-size:13px;color:var(--pink);letter-spacing:.08em}
+.mute{color:var(--mute);margin:0}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:20px;transition:.3s}
+.job:hover{border-color:var(--blue);box-shadow:0 0 28px rgba(0,229,255,.2);transform:translateY(-3px)}
+.job ul{margin:12px 0 0;padding-left:20px;color:var(--mute)}
+.job li{margin-bottom:5px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.sk div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;transition:.3s}
+.sk div:hover{border-color:var(--pink);box-shadow:0 0 26px rgba(255,43,214,.22)}
+.sk h3{font-size:15px;color:var(--ink);margin-bottom:12px}
+.sk .chips{margin:0}
+.cert{display:flex;gap:14px;margin-bottom:16px}
+.cert span{flex:none;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;color:#000;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--pink))}
+.lg{margin-bottom:14px}
+.lg div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px}
+.lg b{color:var(--blue)}
+.lg .bar i{width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.lg.in .bar i{width:var(--w)}
+.cta{border:1px solid var(--pink);border-radius:10px;padding:44px 30px;background:radial-gradient(circle at 80% 0,rgba(255,43,214,.18),transparent 55%),radial-gradient(circle at 0 100%,rgba(0,229,255,.16),transparent 55%),var(--panel);box-shadow:0 0 40px rgba(255,43,214,.18)}
+.cta p{color:var(--mute);max-width:56ch;margin:0 0 22px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@keyframes fl{to{opacity:1}}
+@keyframes bl{50%{opacity:0}}
+@keyframes gl{0%,92%,100%{transform:none;text-shadow:none}93%{transform:translate(-3px,1px);text-shadow:3px 0 var(--pink),-3px 0 var(--blue)}95%{transform:translate(3px,-1px);text-shadow:-3px 0 var(--pink),3px 0 var(--blue)}97%{transform:none}}
+body.calm *{animation:none!important;transition:none!important}
+body.calm .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:720px){.two{grid-template-columns:1fr}.hero{min-height:auto}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(0,229,255,.4);border-radius:99px;padding:7px 14px;color:#b9eaf5;font-size:13px;margin:0 0 18px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:pu 1.8s infinite}
+.visual{display:flex;flex-direction:column;align-items:center;gap:22px}
+.cyber-art{width:min(390px,100%);height:auto;overflow:visible}
+.robot-art{animation:rbob 5s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(0,229,255,.35))}
+.robot-head{transform-origin:230px 220px;animation:rbob 4s ease-in-out infinite}
+.robot-arm-left{transform-origin:125px 300px;animation:arm 4.5s ease-in-out infinite}
+.robot-arm-right{transform-origin:335px 300px;animation:arm 4.5s ease-in-out infinite reverse}
+.robot-eyes{animation:eye 2.8s ease-in-out infinite}.robot-sensor{animation:eye 2s ease-in-out infinite}.robot-panel{animation:rbob 6s ease-in-out infinite reverse}
+.fcard{width:100%;max-width:390px;background:rgba(11,11,18,.88);border:1px solid var(--line);backdrop-filter:blur(10px);padding:11px 14px;border-radius:8px;font-size:12px;color:var(--mute);box-shadow:0 12px 30px #0008}
+.fcard strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+.fc1{border-color:rgba(0,229,255,.5)}.fc2{border-color:rgba(255,43,214,.5)}.fc3{border-color:var(--line)}
+@keyframes rbob{50%{transform:translateY(-9px)}}@keyframes arm{50%{transform:rotate(-3deg)}}@keyframes eye{50%{opacity:.5}}@keyframes pu{50%{opacity:.35}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:10px}.visual{order:-1}.cyber-art{width:min(300px,72vw)}.fcard{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div id="intro" role="dialog" aria-label="Chargement">
+<div class="box mono">
+<h2>INITIALISATION DU PORTFOLIO D’OMAIMA</h2>
+<ul class="feed" id="feed"></ul>
+<div class="bar"><i id="pg"></i></div>
+<button class="skip" id="skip">Passer l’introduction</button>
+</div>
+</div>
+
+<header><div class="wrap">
+<a class="logo" href="#top">OMAIMA<b>.</b>TOUIS</a>
+<nav aria-label="Navigation principale"><a href="#profil">Profil</a><a href="#parcours">Parcours</a><a href="#experiences">Expériences</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></nav>
+<button id="mot" type="button">Réduire les animations</button>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+<div class="hero">
+<div class="hl">
+<p class="tag mono">// ALTERNANCE ÉSTIAM · LYON</p>
+<p class="avail mono"><span class="dot"></span> À la recherche d’une alternance</p>
+<h1 class="glitch">Omaima<br><span class="g">Touis</span></h1>
+<p class="type mono" id="type" aria-live="off"></p>
+<p class="lead">Étudiante en Bachelor 3 à l’ÉSTIAM, je cherche une alternance (4 jours par semaine en entreprise) pour bâtir mon expertise en administration systèmes et réseaux et en cybersécurité.</p>
+<div class="btns"><a class="btn" href="#experiences">Mes expériences</a><a class="btn p" href="#contact">Me contacter</a></div>
+
+<div class="term mono">
+<div class="top"><i></i><i></i><span style="margin-left:8px">omaima@lab:~</span></div>
+<div id="out">Tape une commande ou clique sur un bouton.</div>
+<form id="f"><label for="cmd">$</label><input id="cmd" autocomplete="off" aria-label="Commande"></form>
+<div class="cmds"><button type="button" data-c="whoami">whoami</button><button type="button" data-c="skills">skills</button><button type="button" data-c="langues">langues</button><button type="button" data-c="contact">contact</button></div>
+</div>
+</div>
+<div class="visual" aria-hidden="true">
+<svg class="cyber-art robot-art" viewBox="0 0 460 500" role="img" aria-label="Robot futuriste animé avec détails bleu cerulean et rose néon">
+ <defs>
+  <linearGradient id="robotMetal" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#293443"/><stop offset=".48" stop-color="#111923"/><stop offset="1" stop-color="#08090D"/>
+  </linearGradient>
+  <linearGradient id="blueEdge" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#54D5FF"/><stop offset=".55" stop-color="#00e5ff"/><stop offset="1" stop-color="#00445F"/>
+  </linearGradient>
+  <linearGradient id="pinkEdge" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0" stop-color="#ff2bd6"/><stop offset="1" stop-color="#FF83C5"/>
+  </linearGradient>
+  <filter id="blueGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="pinkGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <!-- technical backdrop: angular HUD, not circles -->
+ <path d="M58 108 H119 L139 88 H190 M402 108 H341 L321 88 H270 M50 365 H112 L134 385 H188 M410 365 H348 L326 385 H272" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity=".65"/>
+ <path d="M78 145 V95 H128 M382 145 V95 H332 M78 330 V380 H128 M382 330 V380 H332" fill="none" stroke="#ff2bd6" stroke-width="2" opacity=".75"/>
+ <path d="M230 32 V66 M230 430 V466 M42 248 H78 M382 248 H418" stroke="#00e5ff" stroke-width="2" opacity=".7"/>
+ <!-- floating status panels -->
+ <g class="robot-panel">
+  <path d="M22 177 H112 L124 189 V225 H22 Z" fill="#101722" stroke="#00e5ff"/>
+  <text x="34" y="197" fill="#00e5ff" font-size="9" font-family="monospace">SYSTEM STATUS</text>
+  <text x="34" y="214" fill="#F4F6FA" font-size="11" font-family="monospace">PROTECTED</text>
+  <path d="M338 285 H438 V331 H350 L338 319 Z" fill="#101722" stroke="#ff2bd6"/>
+  <text x="350" y="304" fill="#ff2bd6" font-size="9" font-family="monospace">THREAT LEVEL</text>
+  <text x="350" y="320" fill="#F4F6FA" font-size="11" font-family="monospace">MONITORED</text>
+ </g>
+ <!-- robot antenna -->
+ <path d="M230 91 V67" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M219 66 L230 53 L241 66 L230 79 Z" fill="#ff2bd6" filter="url(#pinkGlow)" class="robot-sensor"/>
+ <!-- head shell -->
+ <g class="robot-head">
+  <path d="M154 126 L181 98 H279 L306 126 L298 219 L274 244 H186 L162 219 Z" fill="url(#robotMetal)" stroke="url(#blueEdge)" stroke-width="3"/>
+  <path d="M170 132 L190 111 H270 L290 132 L284 207 L266 226 H194 L176 207 Z" fill="#080D14" stroke="#29475A" stroke-width="1.5"/>
+  <path d="M185 163 L199 148 H261 L275 163 L269 192 H191 Z" fill="#07121B" stroke="#00e5ff" stroke-width="2"/>
+  <!-- visor eyes -->
+  <path d="M199 170 L218 170 L213 181 L197 181 Z M242 170 L261 170 L263 181 L247 181 Z" fill="#ff2bd6" filter="url(#pinkGlow)" class="robot-eyes"/>
+  <path d="M220 199 H240" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M181 139 H164 M279 139 H296" stroke="#ff2bd6" stroke-width="3"/>
+  <!-- side ear modules -->
+  <path d="M145 151 H160 V197 H145 L136 187 V162 Z M300 151 H315 L324 162 V187 L315 197 H300 Z" fill="#182431" stroke="#00e5ff" stroke-width="2"/>
+  <path d="M144 169 H155 M305 169 H316" stroke="#ff2bd6" stroke-width="3"/>
+ </g>
+ <!-- neck -->
+ <path d="M208 244 V265 H252 V244" fill="#111923" stroke="#00e5ff" stroke-width="3"/>
+ <path d="M216 251 H244" stroke="#ff2bd6" stroke-width="3"/>
+ <!-- torso -->
+ <g class="robot-body">
+  <path d="M143 284 L179 263 H281 L317 284 L336 392 L303 418 H157 L124 392 Z" fill="url(#robotMetal)" stroke="url(#blueEdge)" stroke-width="3"/>
+  <path d="M163 292 L188 278 H272 L297 292 L309 380 L286 399 H174 L151 380 Z" fill="#0B1119" stroke="#29475A" stroke-width="1.5"/>
+  <path d="M187 301 H273 L286 321 L273 363 H187 L174 321 Z" fill="#101D29" stroke="#00e5ff" stroke-width="2"/>
+  <path d="M204 319 H256 L265 332 L256 346 H204 L195 332 Z" fill="#08090D" stroke="#ff2bd6" stroke-width="2" class="robot-core"/>
+  <path d="M214 332 H246" stroke="#ff2bd6" stroke-width="4" stroke-linecap="round" filter="url(#pinkGlow)"/>
+  <path d="M165 365 H191 M269 365 H295" stroke="#00e5ff" stroke-width="3"/>
+  <path d="M180 385 H280" stroke="#ff2bd6" stroke-width="2" opacity=".8"/>
+  <!-- shoulders -->
+  <path d="M124 286 L99 301 L91 343 L110 362 L137 350 L147 309 Z M336 286 L361 301 L369 343 L350 362 L323 350 L313 309 Z" fill="#182431" stroke="#00e5ff" stroke-width="2.5"/>
+  <path d="M103 320 L125 313 M357 320 L335 313" stroke="#ff2bd6" stroke-width="3"/>
+ </g>
+ <!-- articulated arms, subtle movement -->
+ <g class="robot-arm-left">
+  <path d="M101 348 L82 381 L91 411 L111 414 L127 386 L137 359" fill="none" stroke="#253646" stroke-width="17" stroke-linejoin="bevel"/>
+  <path d="M101 348 L82 381 L91 411 L111 414 L127 386" fill="none" stroke="#00e5ff" stroke-width="2.5"/>
+  <path d="M80 413 L92 426 L111 421 L116 407 L101 398 Z" fill="#172431" stroke="#ff2bd6" stroke-width="2"/>
+ </g>
+ <g class="robot-arm-right">
+  <path d="M359 348 L378 381 L369 411 L349 414 L333 386 L323 359" fill="none" stroke="#253646" stroke-width="17" stroke-linejoin="bevel"/>
+  <path d="M359 348 L378 381 L369 411 L349 414 L333 386" fill="none" stroke="#00e5ff" stroke-width="2.5"/>
+  <path d="M380 413 L368 426 L349 421 L344 407 L359 398 Z" fill="#172431" stroke="#ff2bd6" stroke-width="2"/>
+ </g>
+ <!-- base label -->
+ <path d="M169 443 H291 L278 458 H182 Z" fill="#101722" stroke="#00e5ff" stroke-width="1.5"/>
+ <text x="230" y="454" fill="#A6ACB8" font-size="8" text-anchor="middle" font-family="monospace" letter-spacing="2">OT / CYBER UNIT</text>
+</svg>
+<div class="fcard fc1"><strong>01 / CLOUD</strong>Microsoft Azure</div><div class="fcard fc2"><strong>02 / SYSTÈMES</strong>Réseaux et administration</div><div class="fcard fc3"><strong>03 / SÉCURITÉ</strong>Apprendre · Construire · Protéger</div>
+</div>
+</div>
+</div>
+
+<section id="profil"><div class="wrap two rv">
+<div>
+<h2 class="t">À propos <em>de moi</em></h2>
+<p>Passionnée par la cybersécurité, les systèmes, les réseaux et les technologies cloud, je me forme en continu et je veux participer à des projets innovants en informatique.</p>
+<p style="color:var(--mute)">Mes deux expériences en support informatique m’ont appris à diagnostiquer vite, à gérer des postes et des comptes utilisateurs, et à expliquer clairement les solutions.</p>
+</div>
+<div>
+<h3>Qualités</h3>
+<ul class="chips"><li>Proactive</li><li>À l’écoute</li><li>Curieuse</li><li>Agile</li><li>Travail en équipe</li></ul>
+<h3>Veille technologique</h3>
+<ul class="chips k"><li>Udemy</li><li>Coursera</li><li>OpenClassrooms</li><li>Cisco course</li></ul>
+<h3>Événement</h3>
+<p class="mute">2026 : journée nationale de l’intelligence artificielle et de la cybersécurité.</p>
+</div>
+</div></section>
+
+<section id="parcours"><div class="wrap rv">
+<h2 class="t">Mon <em>parcours</em></h2>
+<ol class="tl">
+<li><span class="when mono">2026 – 2027</span><h3>ÉSTIAM, Lyon</h3><p class="mute">Bachelor Cyber Security, Cloud Systems &amp; Networks, en alternance.</p></li>
+<li><span class="when mono">2025 – 2026</span><h3>Faculté des Sciences</h3><p class="mute">Licence universitaire spécialisée en Intelligence artificielle, Big Data et Cybersécurité.</p></li>
+<li><span class="when mono">2023 – 2025</span><h3>MIAGE</h3><p class="mute">Diplôme de Technicien Spécialisé en Développement informatique.</p></li>
+</ol>
+</div></section>
+
+<section id="experiences"><div class="wrap">
+<h2 class="t rv">Expé<em>riences</em></h2>
+<article class="job rv"><span class="when mono">JUILLET – SEPTEMBRE 2025</span>
+<h3>Support informatique, Commune Territoriale</h3>
+<ul><li>Support technique de niveaux 1 et 2 auprès des utilisateurs.</li><li>Diagnostic et résolution des incidents matériels, logiciels et réseaux.</li><li>Sauvegarde, installation et configuration de postes Windows 10/11 et de leurs applications.</li><li>Gestion des comptes utilisateurs, des accès réseau et des périphériques.</li><li>Mises à jour et maintenance préventive et corrective.</li><li>Suivi et renouvellement du parc informatique.</li></ul></article>
+<article class="job rv"><span class="when mono">AOÛT – OCTOBRE 2024</span>
+<h3>Stagiaire en informatique, service municipal</h3>
+<ul><li>Installation et configuration des postes informatiques.</li><li>Dépannage de premier niveau des équipements et des logiciels.</li><li>Inventaire et suivi du matériel informatique.</li><li>Configuration des périphériques et accompagnement des utilisateurs.</li><li>Contribution à la maintenance du parc informatique.</li></ul></article>
+</div></section>
+
+<section id="projets"><div class="wrap">
+<h2 class="t rv">Pro<em>jets</em></h2>
+<div class="sk rv">
+<div><span class="when mono">01 / CLOUD</span><h3>NorthStar — Azure</h3><p class="mute" style="margin:0 0 14px">Projet pratique d’architecture cloud avec Azure : ressources, réseau virtuel, machine virtuelle, stockage, contrôle d’accès et supervision.</p><ul class="chips"><li>Azure</li><li>Cloud</li><li>Monitoring</li></ul></div>
+<div><span class="when mono">02 / SENSIBILISATION</span><h3>Mot de passe sécurisé</h3><p class="mute" style="margin:0 0 14px">Mini-formation aux bonnes pratiques : créer des mots de passe robustes, éviter les erreurs courantes et protéger ses comptes.</p><ul class="chips k"><li>Awareness</li><li>Sécurité</li><li>2FA</li></ul></div>
+</div>
+<p class="mute" style="font-size:14px;margin-top:16px">Fiches détaillées, captures et liens à ajouter prochainement.</p>
+</div></section>
+
+<section id="competences"><div class="wrap">
+<h2 class="t rv">Compé<em>tences</em></h2>
+<div class="sk rv">
+<div><h3>Systèmes et support</h3><ul class="chips"><li>Windows 10/11</li><li>Active Directory</li><li>Microsoft 365</li><li>Microsoft Azure</li><li>Maintenance du parc</li></ul></div>
+<div><h3>Réseaux</h3><ul class="chips k"><li>Fondamentaux des réseaux</li><li>Accès réseau</li><li>Diagnostic réseau</li></ul></div>
+<div><h3>Bases de données</h3><ul class="chips"><li>MySQL</li><li>SQL Server</li><li>Access</li></ul></div>
+<div><h3>Programmation</h3><ul class="chips k"><li>Python</li><li>PHP</li><li>Java</li><li>C</li><li>C#</li></ul></div>
+<div><h3>Développement web</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li></ul></div>
+<div><h3>Bureautique</h3><ul class="chips k"><li>Word</li><li>Excel</li><li>PowerPoint</li></ul></div>
+</div>
+</div></section>
+
+<section id="certifications"><div class="wrap two">
+<div class="rv">
+<h2 class="t">Certifi<em>cations</em></h2>
+<div class="cert"><span>✓</span><div><h3>Computer Networks Fundamentals</h3><p class="mute">Formation certifiante.</p></div></div>
+<div class="cert"><span>✓</span><div><h3>Python Programming: Beyond the Basics &amp; Intermediate</h3><p class="mute">Formation certifiante.</p></div></div>
+<p class="mute">Loisirs : natation, volley, équitation.</p>
+</div>
+<div class="rv">
+<h2 class="t">Lan<em>gues</em></h2>
+<div class="lg" style="--w:100%"><div><span>Arabe</span><b>C2</b></div><div class="bar"><i></i></div></div>
+<div class="lg" style="--w:85%"><div><span>Anglais</span><b>C1</b></div><div class="bar"><i></i></div></div>
+<div class="lg" style="--w:70%"><div><span>Français</span><b>B2</b></div><div class="bar"><i></i></div></div>
+<div class="lg" style="--w:70%"><div><span>Allemand</span><b>B2</b></div><div class="bar"><i></i></div></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="cta rv">
+<h2 class="t">Construisons <em>la suite</em></h2>
+<p>Je cherche une entreprise à Lyon ou dans la région pour une alternance en cybersécurité, systèmes et réseaux. Écrivez-moi ou appelez-moi.</p>
+<div class="btns"><a class="btn" href="mailto:omaima.touis@gmail.com">omaima.touis@gmail.com</a><a class="btn p" href="tel:+33745581209">07 45 58 12 09</a><a class="btn" href="https://www.linkedin.com/in/omaima-touis-836a1a360" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn d’Omaima Touis">LinkedIn</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap mono">Penser. Analyser. Sécuriser. · © 2026 Omaima Touis · Lyon</div></footer>
+
+<script>
+(function(){
+var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var body=document.body;
+if(calm)body.classList.add("calm");
+/* intro */
+var intro=document.getElementById("intro"),feed=document.getElementById("feed"),pg=document.getElementById("pg");
+var lines=["agent réseau connecté","analyse des journaux… <b>OK</b>","pare-feu actif","profil chargé : Omaima Touis","session prête"];
+var done=false;
+function close(){if(done)return;done=true;intro.classList.add("off");startType()}
+document.getElementById("skip").onclick=close;
+if(calm){close()}else{
+lines.forEach(function(t,i){setTimeout(function(){var li=document.createElement("li");li.innerHTML="[00:0"+(i+1)+"] "+t;feed.appendChild(li);pg.style.width=((i+1)/lines.length*100)+"%"},350+i*420)});
+setTimeout(close,350+lines.length*420+500);
+}
+/* typing */
+var roles=["Cybersécurité","Cloud Systems & Networks","Administration systèmes et réseaux","Support informatique N1 / N2"];
+var ty=document.getElementById("type"),ri=0,ci=0,del=false,started=false;
+function startType(){if(started)return;started=true;if(calm){ty.textContent=roles.join(" · ");return}tick()}
+function tick(){var r=roles[ri];ty.textContent=r.slice(0,ci);
+if(!del&&ci<r.length){ci++;setTimeout(tick,70)}
+else if(!del){del=true;setTimeout(tick,1300)}
+else if(ci>0){ci--;setTimeout(tick,35)}
+else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,300)}}
+/* terminal */
+var out=document.getElementById("out"),inp=document.getElementById("cmd");
+var R={
+whoami:"<b>Omaima Touis</b>\nÉtudiante en alternance · Bachelor Cyber Security, Cloud Systems & Networks\nÉSTIAM Lyon · 4 jours / semaine en entreprise",
+skills:"<b>Systèmes</b> Windows 10/11, Active Directory, Microsoft 365\n<b>Bases de données</b> MySQL, SQL Server, Access\n<b>Code</b> Python, PHP, Java, C, C#, HTML, CSS, JS, React",
+langues:"Arabe C2 · Anglais C1 · Français B2 · Allemand B2",
+contact:"omaima.touis@gmail.com\n07 45 58 12 09\nLyon 8e"};
+R.help="Commandes : whoami, skills, langues, contact, clear";
+function run(c){c=c.trim().toLowerCase();if(!c)return;
+if(c==="clear"){out.innerHTML="";return}
+out.innerHTML+="\n<b>$ "+c.replace(/[<>&]/g,"")+"</b>\n"+(R[c]||"commande inconnue. Essaie : help");
+out.scrollTop=out.scrollHeight}
+document.getElementById("f").onsubmit=function(e){e.preventDefault();run(inp.value);inp.value=""};
+document.querySelectorAll(".cmds button").forEach(function(b){b.onclick=function(){out.innerHTML="";run(b.dataset.c)}});
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv,.lg").forEach(function(el){io.observe(el)});
+/* bg network */
+var cv=document.getElementById("bg"),cx=cv.getContext("2d"),P=[],W,H,mx=-999,my=-999;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.min(70,Math.floor(W*H/18000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})}
+size();addEventListener("resize",size);
+addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY});
+function draw(){cx.clearRect(0,0,W,H);
+for(var i=0;i<P.length;i++){var a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+cx.fillStyle=i%2?"#00e5ff":"#ff2bd6";cx.globalAlpha=.8;cx.fillRect(a.x,a.y,2,2);
+for(var j=i+1;j<P.length;j++){var b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.globalAlpha=(1-d/130)*.28;cx.strokeStyle=i%2?"#00e5ff":"#ff2bd6";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+var m=Math.hypot(a.x-mx,a.y-my);if(m<160){cx.globalAlpha=(1-m/160)*.5;cx.strokeStyle="#ff2bd6";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke()}}
+if(!body.classList.contains("calm"))requestAnimationFrame(draw)}
+draw();
+/* toggle */
+var mot=document.getElementById("mot");
+mot.onclick=function(){var c=body.classList.toggle("calm");mot.textContent=c?"Activer les animations":"Réduire les animations";if(!c)draw();else if(!started)startType()};
+})();
+</script>
+</body>
+</html>
